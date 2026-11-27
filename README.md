@@ -8,7 +8,7 @@ Open Green Energy sells the [Smart Multipurpose Battery Tester V3 hardware on Ti
 
 The project will retain Charge, Discharge, Analyze, and Internal Resistance modes. Planned additions include an OLED power checklist for standalone and PC logging, cancellable tests, and USB logging for Arduino Serial Plotter and Serial Studio.
 
-The code is written using whichever GPT version is standard at the time, with humans setting the goals and directing development. GPT stands for Generative Pre-trained Transformer, a family of large language models (LLMs) familiar to many people through ChatGPT.
+The code is written using whichever GPT (ChatGPT) version is standard at the time, with humans setting the goals and directing development.
 
 ## Project status
 
