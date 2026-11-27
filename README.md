@@ -1,6 +1,6 @@
 # smbt-firmware
 
-> **Alpha source code only.** The current implementation is limited to idle startup and has never been tested on hardware.
+> **Alpha source code only.** The current implementation is limited to idle startup and an OLED placeholder with minimal real hardware testing..
 
 **smbt-firmware** is an independent rewrite of Open Green Energy’s original firmware for the DIY Smart Multipurpose Battery Tester (SMBT) V3 with a Seeed XIAO ESP32-C3. The rewrite aims to make the code easier to maintain by separating board configuration, measurements, test control, the OLED interface, and serial logging.
 
@@ -12,14 +12,14 @@ The code is written using whichever GPT version is standard at the time, with hu
 
 ## Project status
 
-The firmware currently boots into idle with the charger and discharge load commanded off. No code for measurements, test modes, the OLED interface, or logging are yet implemented. See [PROJECT.md](PROJECT.md) for the design and verification checklist.
+The firmware currently boots into idle with the charger and discharge load commanded off. The OLED shows an idle placeholder with a blinking cursor. Measurements, test modes, OLED menus, and logging are still unimplemented. See [PROJECT.md](PROJECT.md) for the design and verification checklist.
 
 ## Build
 
-- **Arduino IDE**. Open [SMBT.ino](firmware/SMBT/SMBT.ino) and select **Seeed XIAO ESP32C3**. The IDE compiles [SMBT.cpp](firmware/SMBT/SMBT.cpp) and the other C++ files in the sketch folder.
-- **PlatformIO**. In VS Code, use **PlatformIO: Build** from the Command Palette. For command-line builds, run `pio run` from the repository root in the PlatformIO Core CLI. PlatformIO builds the same sources.
+- **Arduino IDE**. Open [SMBT.ino](firmware/SMBT/SMBT.ino) and select **Seeed XIAO ESP32C3**. Install the OLED library as described in the [Arduino IDE setup](#arduino-ide) below. The IDE compiles [SMBT.cpp](firmware/SMBT/SMBT.cpp) and the other C++ files in the sketch folder.
+- **PlatformIO**. In VS Code, use **PlatformIO: Build** from the Command Palette. For command-line builds, run `pio run` from the repository root in the PlatformIO Core CLI. PlatformIO builds the same sources and installs the OLED dependency declared in `platformio.ini`.
 
-PlatformIO built the idle firmware with Espressif 32 platform 8.0.0 and Arduino-ESP32 3.3.12, with no external library dependencies. A separate Arduino IDE build is pending.
+PlatformIO built the idle firmware with Espressif 32 platform 8.0.0 and Arduino-ESP32 3.3.12, with Adafruit SSD1306 2.5.17, Adafruit GFX Library 2.0.0, and Adafruit BusIO 1.17.4. A separate Arduino IDE build is pending.
 
 ## Flash from source
 
@@ -32,8 +32,9 @@ Simplified top view based on the [upstream board photo](https://github.com/openg
 ### Arduino IDE
 
 1. Install **esp32 by Espressif Systems** in Boards Manager. If the package is missing, follow the [Seeed Arduino IDE setup guide](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/).
-2. Open [SMBT.ino](firmware/SMBT/SMBT.ino) and select **Seeed XIAO ESP32C3** under **Tools → Board**.
-3. Select the XIAO's serial port under **Tools → Port**, then click **Upload**.
+2. In Library Manager, install **Adafruit SSD1306** (2.5.17 or a newer 2.5.x patch). Choose **Install all** when prompted to install its dependencies, **Adafruit GFX Library** and **Adafruit BusIO**. Arduino IDE finds installed libraries when it builds the sketch. [Adafruit library documentation](https://github.com/adafruit/Adafruit_SSD1306)
+3. Open [SMBT.ino](firmware/SMBT/SMBT.ino) and select **Seeed XIAO ESP32C3** under **Tools → Board**.
+4. Select the XIAO's serial port under **Tools → Port**, then click **Upload**.
 
 ### PlatformIO
 
@@ -47,7 +48,7 @@ If PlatformIO selects the wrong port, run `pio device list` and retry with `--up
 
 ### If the port is missing or upload stalls
 
-Unplug **ESP USB**, hold **BOOT** on the XIAO, reconnect the USB cable, and release **BOOT**. Select the port that appears and retry the upload. If the board stays in download mode after upload, press **RESET** once. The current firmware enters idle without an OLED screen or serial output. [Seeed upload troubleshooting](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/#troubleshooting)
+Unplug **ESP USB**, hold **BOOT** on the XIAO, reconnect the USB cable, and release **BOOT**. Select the port that appears and retry the upload. If the board stays in download mode after upload, press **RESET** once. The current firmware shows the idle placeholder on the OLED and emits no serial output. [Seeed upload troubleshooting](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/#troubleshooting)
 
 ## V3 board reference
 
