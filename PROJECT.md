@@ -1,8 +1,8 @@
 # SMBT firmware project brief
 
-Build Kagee’s Firmware for the Open Green Energy DIY Smart Multipurpose Battery Tester V3 using the Seeed XIAO ESP32-C3 and Arduino C++. Arduino IDE is the primary build and upload workflow. VS Code and PlatformIO use the same Arduino sources.
+Develop smbt-firmware as an independent firmware rewrite for the Open Green Energy DIY Smart Multipurpose Battery Tester V3 using the Seeed XIAO ESP32-C3 and Arduino C++. Arduino IDE is the primary build and upload workflow to maintain compatibility with the Arduino setup used by the original firmware. VS Code and PlatformIO use the same Arduino sources.
 
-Use the upstream sketch and schematic to verify pin assignments, polarity, ADC configuration, and behavior. Preserve attribution and applicable license notices. A clean implementation is acceptable. [Upstream project](https://github.com/opengreenenergy/DIY-Smart-Multipurpose-Battery-Tester) · [Kagee’s Firmware](https://github.com/Kagee/smbt-firmware)
+Use the upstream sketch and schematic to verify pin assignments, polarity, ADC configuration, and behavior. Preserve attribution and applicable license notices. A clean implementation is acceptable. [Upstream project](https://github.com/opengreenenergy/DIY-Smart-Multipurpose-Battery-Tester) · [smbt-firmware](https://github.com/Kagee/smbt-firmware)
 
 ## Source layout
 
@@ -47,11 +47,11 @@ The intended PC logging setup uses **PWR OFF**, the PC connected to **ESP USB**,
 - **About**
   - **Tindie** → QR Code / Visible link → Back
   - **Official Firmware** → QR Code / Visible link → Back
-  - **Kagee’s Firmware** → QR Code / Visible link → Back
+  - **smbt-firmware** → QR Code / Visible link → Back
 
 **Start new test** returns to **Ready** and requires a fresh **Start** and fresh battery checks. **Cancel** from Result returns to the test menu.
 
-Encode `HTTPS://GITHUB.COM/KAGEE/SMBT-FIRMWARE` in the Kagee QR and display `https://github.com/kagee/smbt-firmware` in the link view. Use real QR codes with low error correction and a quiet zone. Verify scanning on the physical OLED. Keep the words **QR Code** and **Visible link** in the menu only.
+Encode `HTTPS://GITHUB.COM/KAGEE/SMBT-FIRMWARE` in the smbt-firmware QR and display `https://github.com/kagee/smbt-firmware` in the link view. Use real QR codes with low error correction and a quiet zone. Verify scanning on the physical OLED. Keep the words **QR Code** and **Visible link** in the menu only.
 
 ## Test behavior
 
