@@ -8,6 +8,8 @@ Arduino C++ firmware starter for the Open Green Energy DIY Smart Multipurpose Ba
 2. Read [PROJECT.md](PROJECT.md) for the firmware requirements and hardware verification checklist. [First Codex task](docs/codex-first-task.md) has a prompt you can paste into the Codex panel.
 3. For Arduino IDE development, open [firmware/SMBT/SMBT.ino](firmware/SMBT/SMBT.ino) and select the Seeed XIAO ESP32-C3. The root `platformio.ini` points PlatformIO at the same sketch directory. Use **PlatformIO: Build** or `pio run` from the repository root.
 
+Edit `firmware/SMBT/SMBT.cpp` in VS Code for IntelliSense. Arduino IDE opens `SMBT.ino` and compiles `SMBT.cpp` from the same sketch folder. PlatformIO may still warn when the .ino file is opened in VS Code. Choose **Do not show again** on that notification to suppress it.
+
 The starter boots into idle. At the start of `setup()` it preloads both GPIO output latches LOW and then enables the output drivers. The loop only yields. PWM and ADC settings are recorded for later use. The starter performs no measurements and provides no test controls.
 
 PlatformIO clean build passed for `seeed_xiao_esp32c3` with Espressif 32 platform 8.0.0 and Arduino-ESP32 3.3.12, with no external library dependencies. Arduino IDE and Arduino CLI were unavailable for a separate compile.

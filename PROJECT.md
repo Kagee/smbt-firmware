@@ -10,7 +10,8 @@ Keep the entry sketch small. Each C++ module can gain a matching header as its i
 
 | File under `firmware/SMBT/` | Responsibility |
 | --- | --- |
-| `SMBT.ino` | Arduino entry points and module coordination |
+| `SMBT.ino` | Sketch file that Arduino IDE opens |
+| `SMBT.cpp` | Arduino entry points and module coordination |
 | `BoardConfig.h` | Verified board pins, polarities, ADC settings, PWM settings, and build-time options |
 | `TestController.cpp` | Preflight, test state transitions, timeouts, output control, and shutdown |
 | `Measurements.cpp` | Voltage sampling, capacity integration, and resistance calculations |
