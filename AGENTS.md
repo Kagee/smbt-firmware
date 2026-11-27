@@ -8,3 +8,4 @@ Read [PROJECT.md](PROJECT.md) before changing firmware behavior. It defines the 
 - Keep the 2.5 V charging minimum and 4.18 V measured cutoff explicit. Keep the optional charger-status and switch-sensing modifications in the backlog.
 - Label nominal-current estimates and keep the two serial formats independent. Verify Serial Studio hooks with the target version before committing a finished .ssproj.
 - Run available checks for the changed paths. Separate build results from hardware findings and record untested items accurately.
+- Whenever you have to analyse files (like schematics etc.), store a local copy of them in <project root>/tmp so you do not have to download them again. Check this folder before asking to download external resources for analysis.
