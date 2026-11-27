@@ -1,0 +1,21 @@
+# PlatformIO and Arduino build artifacts
+.pio/
+.piolibdeps/
+.pioenvs/
+build/
+*.elf
+*.hex
+*.bin
+*.map
+compile_commands.json
+
+# Machine-specific VS Code files
+/.vscode/*
+!/.vscode/extensions.json
+
+# Local captures and temporary files
+tmp/
+/recordings/
+*.log
+.DS_Store
+Thumbs.db
