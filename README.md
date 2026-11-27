@@ -4,6 +4,8 @@
 
 **smbt-firmware** is an independent rewrite of Open Green Energy’s original firmware for the DIY Smart Multipurpose Battery Tester (SMBT) V3 with a Seeed XIAO ESP32-C3. The rewrite aims to make the code easier to maintain by separating board configuration, measurements, test control, the OLED interface, and serial logging.
 
+Open Green Energy sells the [Smart Multipurpose Battery Tester V3 hardware on Tindie](https://www.tindie.com/products/opengreenergy/smart-multipurpose-battery-tester/).
+
 The project will retain Charge, Discharge, Analyze, and Internal Resistance modes. Planned additions include an OLED power checklist for standalone and PC logging, cancellable tests, and USB logging for Arduino Serial Plotter and Serial Studio.
 
 The code is written using whichever GPT version is standard at the time, with humans setting the goals and directing development. GPT stands for Generative Pre-trained Transformer, a family of large language models (LLMs) familiar to many people through ChatGPT.
@@ -15,9 +17,37 @@ The firmware currently boots into idle with the charger and discharge load comma
 ## Build
 
 - **Arduino IDE**. Open [SMBT.ino](firmware/SMBT/SMBT.ino) and select **Seeed XIAO ESP32C3**. The IDE compiles [SMBT.cpp](firmware/SMBT/SMBT.cpp) and the other C++ files in the sketch folder.
-- **PlatformIO**. Run `pio run` from the repository root or use **PlatformIO: Build** in VS Code. PlatformIO builds the same sources.
+- **PlatformIO**. In VS Code, use **PlatformIO: Build** from the Command Palette. For command-line builds, run `pio run` from the repository root in the PlatformIO Core CLI. PlatformIO builds the same sources.
 
 PlatformIO built the idle firmware with Espressif 32 platform 8.0.0 and Arduino-ESP32 3.3.12, with no external library dependencies. A separate Arduino IDE build is pending.
+
+## Flash from source
+
+Remove the test cell, disconnect **CARRIER USB**, and set the tester's **PWR** switch to **OFF**. Connect your computer to **ESP USB**, the connector on the XIAO ESP32-C3 itself, with a USB data cable. Flashing replaces the firmware currently on the XIAO.
+
+![Top view of the Smart Multipurpose Battery Tester V3 PCB. CARRIER USB is on the left edge above the power switch, and ESP USB is on the bottom edge near the left corner.](docs/smbt-v3-ports.png)
+
+Simplified top view based on the [upstream board photo](https://github.com/opengreenenergy/DIY-Smart-Multipurpose-Battery-Tester/blob/548c824dc739ffb0bbbab12bd81b9630c224d43e/Images/PCB.png).
+
+### Arduino IDE
+
+1. Install **esp32 by Espressif Systems** in Boards Manager. If the package is missing, follow the [Seeed Arduino IDE setup guide](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/).
+2. Open [SMBT.ino](firmware/SMBT/SMBT.ino) and select **Seeed XIAO ESP32C3** under **Tools → Board**.
+3. Select the XIAO's serial port under **Tools → Port**, then click **Upload**.
+
+### PlatformIO
+
+In VS Code, use **PlatformIO: Upload** from the Command Palette. Run the `pio` commands below in the **PlatformIO Core CLI**. In VS Code, press **Ctrl+Shift+P** (**Cmd+Shift+P** on macOS), type **PlatformIO: Open PlatformIO Core CLI**, and press **Enter**. In the terminal it opens, run this command from the repository root.
+
+```sh
+pio run -e seeed_xiao_esp32c3 -t upload
+```
+
+If PlatformIO selects the wrong port, run `pio device list` and retry with `--upload-port COM5`, replacing `COM5` with the XIAO's port. [PlatformIO upload options](https://docs.platformio.org/en/latest/core/userguide/cmd_run.html#cmdoption-pio-run-upload-port)
+
+### If the port is missing or upload stalls
+
+Unplug **ESP USB**, hold **BOOT** on the XIAO, reconnect the USB cable, and release **BOOT**. Select the port that appears and retry the upload. If the board stays in download mode after upload, press **RESET** once. The current firmware enters idle without an OLED screen or serial output. [Seeed upload troubleshooting](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/#troubleshooting)
 
 ## V3 board reference
 
